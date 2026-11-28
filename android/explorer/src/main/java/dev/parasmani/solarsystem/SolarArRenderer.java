@@ -61,11 +61,11 @@ final class SolarArRenderer implements GLSurfaceView.Renderer {
 
     @Override public void onSurfaceCreated(GL10 gl, EGLConfig config) {
         cameraProgram = program(
-            "attribute vec2 pos,uv; varying vec2 coord; void main(){coord=uv;gl_Position=vec4(pos,0.,1.);}",
-            "#extension GL_OES_EGL_image_external : require\nprecision mediump float; uniform samplerExternalOES image; varying vec2 coord;void main(){gl_FragColor=texture2D(image,coord);}");
+            "attribute vec2 pos,uv; varying mediump vec2 coord; void main(){coord=uv;gl_Position=vec4(pos,0.,1.);}",
+            "#extension GL_OES_EGL_image_external : require\nprecision mediump float; uniform samplerExternalOES image; varying mediump vec2 coord;void main(){gl_FragColor=texture2D(image,coord);}");
         meshProgram = program(
-            "attribute vec3 pos;attribute vec2 uv;uniform mat4 mvp,model;varying vec2 coord;varying vec3 norm,world;void main(){coord=uv;norm=mat3(model)*pos;world=(model*vec4(pos,1.)).xyz;gl_Position=mvp*vec4(pos,1.);}",
-            "precision mediump float;uniform sampler2D image;uniform vec3 light;uniform float emission,ring;varying vec2 coord;varying vec3 norm,world;void main(){"
+            "attribute vec3 pos;attribute vec2 uv;uniform mat4 mvp,model;varying mediump vec2 coord;varying mediump vec3 norm,world;void main(){coord=uv;norm=mat3(model)*pos;world=(model*vec4(pos,1.)).xyz;gl_Position=mvp*vec4(pos,1.);}",
+            "precision mediump float;uniform sampler2D image;uniform vec3 light;uniform float emission,ring;varying mediump vec2 coord;varying mediump vec3 norm,world;void main(){"
             + "if(ring>.5){float band=.7+.16*sin(coord.x*115.)+.08*sin(coord.x*38.);float division=(coord.x-.54)*45.;float gap=1.-.7*exp(-division*division);gl_FragColor=vec4(vec3(.82,.73,.55)*band,.78*gap);return;}"
             + "vec3 c=texture2D(image,coord).rgb;float lit=.27+.8*max(0.,dot(normalize(norm),normalize(light-world)));gl_FragColor=vec4(c*mix(lit,1.15,emission),1.);}");
         lineProgram = program("attribute vec3 pos;uniform mat4 mvp;void main(){gl_Position=mvp*vec4(pos,1.);}",
@@ -139,12 +139,14 @@ final class SolarArRenderer implements GLSurfaceView.Renderer {
         } catch (NotTrackingException error) {
             status("Tracking changed · Scan the surface and tap again.");
         } catch (CameraNotAvailableException error) {
-            status("Camera unavailable · Return to 3D and reopen AR.");
+            session = null;
+            activity.serviceError("Camera unavailable · Close other camera apps, then tap Retry.");
         } catch (com.google.ar.core.exceptions.SessionPausedException ignored) {
             // The UI lifecycle is stopping the session.
         } catch (com.google.ar.core.exceptions.FatalException error) {
+            android.util.Log.w("SolarAR", "ARCore frame update failed", error);
             session = null;
-            status("The AR service stopped · Return to 3D and reopen AR.");
+            activity.serviceError("The AR service stopped · Tap Retry to start a new session.");
         }
     }
 

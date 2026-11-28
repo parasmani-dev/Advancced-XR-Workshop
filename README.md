@@ -8,7 +8,7 @@ A solar system you can explore on screen — and place in your room.
 
 **Android camera AR · Interactive 3D explorer · Webots simulation**
 
-[Download APK](https://github.com/parasmani-dev/Advancced-XR-Workshop/releases) · [Workshop pack](https://github.com/parasmani-dev/Advancced-XR-Workshop/releases) · [Releases](https://github.com/parasmani-dev/Advancced-XR-Workshop/releases)
+[Download APK](https://github.com/parasmani-dev/Advancced-XR-Workshop/releases/latest/download/Solar-System-AR.apk) · [Workshop pack](https://github.com/parasmani-dev/Advancced-XR-Workshop/releases/latest/download/Solar-System-Workshop.zip) · [Releases](https://github.com/parasmani-dev/Advancced-XR-Workshop/releases)
 
 </div>
 
@@ -29,15 +29,13 @@ The same APK includes an offline 3D explorer with animated camera transitions, p
   </tr>
 </table>
 
-Version 1.2.0 is undergoing its camera runtime checks. The Releases page lists the currently published builds; the verification report records the exact testing scope.
-
 ## Download the workshop package
 
 | File | Use it for |
 | --- | --- |
-| [Solar-System-AR.apk](https://github.com/parasmani-dev/Advancced-XR-Workshop/releases) | Install the Android app. |
-| [Solar-System-Workshop.zip](https://github.com/parasmani-dev/Advancced-XR-Workshop/releases) | APK, source, Webots world, and workshop instructions. |
-| [SHA256.txt](https://github.com/parasmani-dev/Advancced-XR-Workshop/releases) | Verify the APK download. |
+| [Solar-System-AR.apk](https://github.com/parasmani-dev/Advancced-XR-Workshop/releases/latest/download/Solar-System-AR.apk) | Install the Android app. |
+| [Solar-System-Workshop.zip](https://github.com/parasmani-dev/Advancced-XR-Workshop/releases/latest/download/Solar-System-Workshop.zip) | APK, source, Webots world, and workshop instructions. |
+| [SHA256.txt](https://github.com/parasmani-dev/Advancced-XR-Workshop/releases/latest/download/SHA256.txt) | Verify the APK download. |
 | [VERIFICATION.txt](delivery/VERIFICATION.txt) | Read the completed checks and device-testing scope. |
 
 Download from **Releases → Assets**, transfer the APK to your phone, open it, and follow Android's installation prompt. Future versions use the same app ID and signing key so they can update the existing workshop install.
@@ -59,7 +57,9 @@ Download from **Releases → Assets**, transfer the APK to your phone, open it, 
 4. Tap a detected surface to place the solar system. Move the phone around it to see the anchored scene from different angles.
 5. Select **Solar system** or a planet. Pinch or use **Scale** to resize, **Pause/Resume** to control motion, and **Reposition** to place it again.
 
-Use **3D explorer** or Android Back to leave camera AR. If another app interrupts the camera, use **Retry camera AR** to start a new session.
+Use **3D explorer** or Android Back to leave camera AR. If a camera or AR service error offers **Retry camera AR**, tap it to start a new session. If tracking pauses, slowly rescan a textured surface with good lighting.
+
+**Verification scope:** live ARCore camera tracking, surface hit-testing, anchoring and all eight planet controls were exercised on the signed v1.2.0 APK using an Android Emulator virtual camera. The same renderer also passed animation, scale and repeat placement checks. Background recovery was intermittent, and a fresh-placement check after reopening AR timed out in the emulator. No physical phone was tested. See the [verification report](delivery/VERIFICATION.txt) for the exact APK and remaining limits.
 
 ### Phone requirements
 

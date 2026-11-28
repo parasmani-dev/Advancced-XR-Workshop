@@ -1,18 +1,35 @@
-SOLAR SYSTEM AR 1.1.1 (build 5)
+SOLAR SYSTEM AR — WORKSHOP EDITION 1.2.0
+Designed by Parasmani Kushwaha
+Date: 28 November 2026
+Package: dev.parasmani.solarsystem
+Version: 1.2.0, versionCode 6
+APK size: 9,286,726 bytes
+SHA-256: a3ecda954503cc5cce744d51384fbbd2eb0823677a0e0bb8e7cb11c1beef0a53
 
-Build
-Gradle release APK, release lint checks, and Android instrumentation
-compilation passed. APK Signature Scheme v2 and ZIP alignment passed.
-Package dev.parasmani.solarsystem requires Android 7.0 or newer and
-bundles ARM64 and x86-64 ARCore libraries and the camera permission.
+PASSED ON THE RELEASE ARTIFACT
+- APK Signature Scheme v2 verification; one signer.
+- APK ZIP alignment verification (4-byte alignment).
+- Package metadata read from the signed APK: version 1.2.0 / build 6.
+- ARM32, ARM64, x86 and x86-64 native libraries packaged.
+- Nineteen image assets, camera AR entry, designer credit and required license notices bundled.
+- Native ARCore session starts with live camera frames and reaches TRACKING.
+- Horizontal-plane hit test creates a tracked world anchor; anchored rendering reports GL_NO_ERROR.
+- All eight native planet controls select their AR models.
 
-Android 14 emulator
-The signed APK installed and launched. The offline scene reached
-WebGL 2 with no rendering error; Mercury, Venus, Earth, Mars, Jupiter
-and Saturn opened. An Android System UI overlay interrupted the remaining
-3D instrumentation checks. The native camera AR activity opened.
-ARCore could not create a tracking session on the virtual camera;
-the native log reported that camera ID 0 was unavailable.
+RENDERER AND PROJECT CHECKS
+- On build 5 (identical app/renderer code; only versionCode differs): actual visible Sun/planets and Saturn/rings inspected, Pause freezes animation, Resume advances it, Scale resizes the model and Reposition detaches/replaces a real plane anchor.
+- TypeScript check, production web build, Android release build and required release lint checks completed during preparation.
+- Five real README screenshots included; GitHub Markdown rendering checked.
+- Earlier offline 3D and Webots results remain in separately named reports; they are historical checks, not new full-suite passes for build 6.
 
-Live camera tracking and placement await verification with a supported
-physical Android phone. No phone was connected during these checks.
+LIMITS AND REMAINING CHECKS
+- The full camera AR suite did not pass consistently in the emulator. Build 6 lost tracking while waiting for animation to resume; another repeat lost the tracked anchor.
+- Background/foreground tracking recovery was intermittent. A corrected task-return test observed live tracking resume. Exiting to 3D and reopening AR created a fresh session that reached tracking, but a fresh anchor was not retained within 75 seconds; reliable re-entry placement is not claimed.
+- The API 28 virtual-camera image has obsolete WebView 69, which rejects modern JavaScript. Native AR testing used instrumentation and the shipped AR bridge; ordinary use requires a current Android System WebView as documented.
+- No physical phone was connected or tested. Phone-specific tracking, camera permission flows and performance are not certified by these emulator checks.
+- Real camera AR needs an ARCore-supported Android phone and Google Play Services for AR; not every Android device is supported.
+- This is handheld camera AR, without headset VR. Distances, sizes and speeds are illustrative.
+- The APK is development-signed for workshop installation; Play Store publishing is not configured.
+
+See ar-runtime-verification.txt for environment details and genuine test output,
+including the failed assertions. See INSTALL.txt for installation and controls.

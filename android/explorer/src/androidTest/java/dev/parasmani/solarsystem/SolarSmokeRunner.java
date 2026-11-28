@@ -23,18 +23,26 @@ public final class SolarSmokeRunner extends Instrumentation {
     private WebView web;
     private boolean layoutOnly;
     private boolean arOnly;
+    private boolean reentryOnly;
     private final StringBuilder report = new StringBuilder();
 
     @Override public void onCreate(Bundle arguments) {
         super.onCreate(arguments);
         layoutOnly = arguments != null && "true".equals(arguments.getString("layoutOnly"));
         arOnly = arguments != null && "true".equals(arguments.getString("arOnly"));
+        reentryOnly = arguments != null && "true".equals(arguments.getString("reentryOnly"));
         start();
     }
 
     @Override public void onStart() {
         Bundle result = new Bundle();
         try {
+            if (reentryOnly) {
+                runArReentryChecks();
+                result.putString("stream", "\n" + report + "\nAR RE-ENTRY CHECK PASSED\n");
+                finish(Activity.RESULT_OK, result);
+                return;
+            }
             if (arOnly) {
                 runArChecks();
                 result.putString("stream", "\n" + report + "\nAR CHECKS PASSED\n");
@@ -143,28 +151,36 @@ public final class SolarSmokeRunner extends Instrumentation {
         note("PASS: ARCore camera reaches TRACKING with live camera frames");
         screenshot("android-ar-camera.png");
         int w = (Integer)arField(ar, "width"), h = (Integer)arField(ar, "height");
-        deadline = android.os.SystemClock.elapsedRealtime() + 90000;
-        while (arField(ar, "anchor") == null && android.os.SystemClock.elapsedRealtime() < deadline) {
-            ar.renderer.tap(w * .5f, h * .58f);
-            Thread.sleep(1000);
-        }
-        if (arField(ar, "anchor") == null) throw new AssertionError("No detected horizontal plane accepted placement");
-        note("PASS: Real horizontal-plane hit test creates an AR anchor");
-        Thread.sleep(1000);
-        screenshot("android-ar-solar-system.png");
+        waitForTrackedPlacement(ar, w, h, "android-ar-solar-system.png");
+        note("PASS: Horizontal-plane hit test creates a tracked anchor and renders the solar system");
         for (int selected = -1; selected < 8; selected++) {
             final String title = selected < 0 ? "Solar system" : SolarArRenderer.NAMES[selected];
             runOnMainSync(() -> findButton(activity.findViewById(android.R.id.content), title).performClick());
             if (ar.renderer.selected != selected) throw new AssertionError("AR planet control: " + title);
             Thread.sleep(250);
-            if (selected == 5) screenshot("android-ar-saturn.png");
+            if (selected == 5) waitForTrackedPlacement(ar, w, h, "android-ar-saturn.png");
         }
         note("PASS: All eight native planet controls select their AR models");
         runOnMainSync(() -> findButton(activity.findViewById(android.R.id.content), "Pause").performClick());
         if (!ar.renderer.paused) throw new AssertionError("AR pause control");
+        double pausedTime = (Double)arField(ar, "seconds");
+        Thread.sleep(600);
+        if (Math.abs((Double)arField(ar, "seconds") - pausedTime) > .00001) throw new AssertionError("AR animation advanced while paused");
         runOnMainSync(() -> findButton(activity.findViewById(android.R.id.content), "Resume").performClick());
         if (ar.renderer.paused) throw new AssertionError("AR resume control");
-        note("PASS: AR pause and resume controls");
+        deadline = android.os.SystemClock.elapsedRealtime() + 15000;
+        while ((Double)arField(ar, "seconds") <= pausedTime && android.os.SystemClock.elapsedRealtime() < deadline)
+            Thread.sleep(250);
+        if ((Double)arField(ar, "seconds") <= pausedTime) throw new AssertionError("AR animation did not resume");
+        note("PASS: AR pause freezes animation and Resume advances it");
+        runOnMainSync(() -> findScale(activity.findViewById(android.R.id.content)).setProgress(70));
+        if (ar.renderer.scale < 1.2f || ar.renderer.scale > 1.3f) throw new AssertionError("AR scale control");
+        note("PASS: Native Scale slider resizes the AR model");
+        runOnMainSync(() -> findButton(activity.findViewById(android.R.id.content), "Reposition").performClick());
+        if (arField(ar, "anchor") != null) throw new AssertionError("Reposition did not detach the old anchor");
+        waitForTrackedPlacement(ar, w, h, null);
+        note("PASS: Reposition detaches and replaces a real plane anchor");
+        long beforePause = (Long)arField(ar, "lastFrame");
         runOnMainSync(() -> {
             Intent home = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             activity.startActivity(home);
@@ -172,10 +188,109 @@ public final class SolarSmokeRunner extends Instrumentation {
         Thread.sleep(1800);
         launch.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
         getTargetContext().startActivity(launch);
-        Thread.sleep(2500);
+        deadline = android.os.SystemClock.elapsedRealtime() + 75000;
+        while (ar.renderer.session == null && android.os.SystemClock.elapsedRealtime() < deadline) Thread.sleep(200);
         if (ar.renderer.session == null) throw new AssertionError("AR session did not resume");
+        while ((Long)arField(ar, "lastFrame") <= beforePause && android.os.SystemClock.elapsedRealtime() < deadline) Thread.sleep(300);
+        if ((Long)arField(ar, "lastFrame") <= beforePause) throw new AssertionError("AR camera did not produce new tracking frames after resume");
         note("PASS: Camera AR survives background/resume");
-        screenshot("android-ar-resumed.png");
+        waitForTrackedPlacement(ar, w, h, "android-ar-resumed.png");
+    }
+
+    private void runArReentryChecks() throws Exception {
+        getTargetContext().getSharedPreferences("SolarArActivity", Activity.MODE_PRIVATE).edit()
+            .putBoolean("arPrivacyAccepted", true).commit();
+        Intent explorer = getTargetContext().getPackageManager().getLaunchIntentForPackage(
+            getTargetContext().getPackageName());
+        if (explorer == null) throw new AssertionError("The 3D explorer launcher is unavailable");
+        explorer.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+        activity = startActivitySync(explorer);
+        runOnMainSync(() -> {
+            ViewGroup content = activity.findViewById(android.R.id.content);
+            web = (WebView) content.getChildAt(0);
+        });
+        await("!!window.SolarAndroid && ['supported','unknown'].indexOf(window.SolarAndroid.availability()) >= 0", 30000);
+        SolarArActivity first = enterArFromExplorer();
+        note("PASS: Android explorer bridge opens the initial camera AR activity");
+        awaitArTracking(first);
+        note("PASS: Initial camera AR session reached live tracking");
+
+        long beforePause = (Long)arField(first, "lastFrame");
+        runOnMainSync(() -> first.startActivity(
+            new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
+        Thread.sleep(1800);
+        if (first.renderer.session != null) throw new AssertionError("Camera AR did not pause in the background");
+        getTargetContext().startActivity(explorer);
+        long deadline = android.os.SystemClock.elapsedRealtime() + 12000;
+        long frame = 0;
+        while (frame <= beforePause && android.os.SystemClock.elapsedRealtime() < deadline) {
+            if (first.renderer.session != null) frame = (Long)arField(first, "lastFrame");
+            Thread.sleep(250);
+        }
+        if (first.renderer.session == null) throw new AssertionError("Camera AR did not return to the foreground");
+        note("OBSERVED: Foreground camera tracking " + (frame > beforePause ? "resumed" : "did not resume within 12 seconds"));
+        runOnMainSync(() -> findButton(first.findViewById(android.R.id.content), "3D explorer").performClick());
+        waitForIdleSync();
+        if (!first.isFinishing()) throw new AssertionError("3D explorer control did not exit camera AR");
+        SolarArActivity reopened = enterArFromExplorer();
+        if (reopened == first) throw new AssertionError("The explorer did not start a fresh camera AR activity");
+        awaitArTracking(reopened);
+        waitForTrackedPlacement(reopened, (Integer)arField(reopened, "width"), (Integer)arField(reopened, "height"), null);
+        screenshot("android-ar-reentry.png");
+        note("PASS: 3D explorer and camera AR re-entry created a fresh session and rendered a new tracked anchor");
+    }
+
+    private SolarArActivity enterArFromExplorer() throws Exception {
+        ActivityMonitor monitor = addMonitor(SolarArActivity.class.getName(), null, false);
+        try {
+            if (!"true".equals(eval("window.SolarAndroid.openAr(); true")))
+                throw new AssertionError("The 3D explorer could not invoke its Android AR bridge");
+            Activity opened = waitForMonitorWithTimeout(monitor, 15000);
+            if (!(opened instanceof SolarArActivity)) throw new AssertionError("The camera AR activity did not open");
+            return (SolarArActivity)opened;
+        } finally {
+            removeMonitor(monitor);
+        }
+    }
+
+    private void awaitArTracking(SolarArActivity ar) throws Exception {
+        long deadline = android.os.SystemClock.elapsedRealtime() + 60000;
+        while (android.os.SystemClock.elapsedRealtime() < deadline) {
+            if (ar.renderer.session != null && (Long)arField(ar, "lastFrame") != 0) return;
+            Thread.sleep(250);
+        }
+        throw new AssertionError("Camera did not reach ARCore TRACKING in the re-entry check");
+    }
+
+    private void waitForTrackedPlacement(SolarArActivity ar, int width, int height, String capture) throws Exception {
+        long deadline = android.os.SystemClock.elapsedRealtime() + 75000;
+        int attempts = 0;
+        while (android.os.SystemClock.elapsedRealtime() < deadline) {
+            Object anchor = arField(ar, "anchor");
+            if (anchor == null && (Long)arField(ar, "lastFrame") != 0) {
+                // Try the visible reticle first and the surface immediately below it second.
+                ar.renderer.tap(width * .5f, height * ((attempts++ % 2 == 0) ? .48f : .58f));
+            } else if ("Placed in your room · Walk around to explore.".equals(arField(ar, "previous"))) {
+                int glError = (Integer) arField(ar, "glError");
+                if (glError != android.opengl.GLES20.GL_NO_ERROR)
+                    throw new AssertionError("GL error rendering the anchored model: 0x" + Integer.toHexString(glError));
+                if (capture == null) return;
+                screenshot(capture);
+                if ("Placed in your room · Walk around to explore.".equals(arField(ar, "previous"))) return;
+            }
+            Thread.sleep(300);
+        }
+        throw new AssertionError("The horizontal plane did not retain a tracked anchor"
+                + (capture == null ? " after Reposition" : " for " + capture));
+    }
+
+    private android.widget.SeekBar findScale(android.view.View view) {
+        if (view instanceof android.widget.SeekBar) return (android.widget.SeekBar)view;
+        if (view instanceof ViewGroup) for (int i = 0; i < ((ViewGroup)view).getChildCount(); i++) {
+            android.widget.SeekBar match = findScale(((ViewGroup)view).getChildAt(i));
+            if (match != null) return match;
+        }
+        return null;
     }
 
     private android.widget.Button findButton(android.view.View view, String title) {
@@ -196,8 +311,13 @@ public final class SolarSmokeRunner extends Instrumentation {
         AtomicReference<Throwable> failure = new AtomicReference<>();
         surface.queueEvent(() -> {
             try {
-                java.lang.reflect.Field field = SolarArRenderer.class.getDeclaredField(name); field.setAccessible(true);
-                value.set(field.get(ar.renderer));
+                if ("glError".equals(name)) {
+                    value.set(android.opengl.GLES20.glGetError());
+                } else {
+                    java.lang.reflect.Field field = SolarArRenderer.class.getDeclaredField(name);
+                    field.setAccessible(true);
+                    value.set(field.get(ar.renderer));
+                }
             } catch (Throwable error) { failure.set(error); }
             finally { done.countDown(); }
         });

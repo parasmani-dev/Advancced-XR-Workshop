@@ -1,10 +1,12 @@
 Solar System AR — Designed by Parasmani Kushwaha
 
-My AR/VR workshop project explores the solar system through an Android camera AR preview and an interactive 3D explorer, with a companion Webots simulation.
+My AR/VR workshop project explores the solar system through Android camera AR and an interactive 3D explorer, with a companion Webots simulation.
 
 Place the Sun and eight orbiting planets on a table or floor, walk around the anchored scene, inspect individual planets, and control scale and animation. Camera AR uses ARCore on supported Android phones; the 3D explorer works offline.
 
-Project and APK: https://github.com/parasmani-dev/Advancced-XR-Workshop/releases/tag/v1.1.0
+Project and APK: https://github.com/parasmani-dev/Advancced-XR-Workshop/releases/tag/v1.2.0
+
+Camera AR tracking and placement were tested with an Android Emulator virtual camera; physical-phone testing remains outstanding. The release notes document the test scope and tracking limitations.
 
 Third-party software and artwork licenses are included with the project.
 

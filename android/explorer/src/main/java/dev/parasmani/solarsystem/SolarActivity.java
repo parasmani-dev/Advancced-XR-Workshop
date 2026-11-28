@@ -40,14 +40,11 @@ public final class SolarActivity extends Activity {
             @JavascriptInterface public String availability() { return arAvailability; }
             @JavascriptInterface public void openAr() {
                 runOnUiThread(() -> {
-                    if ("supported".equals(arAvailability) && !isFinishing())
+                    if (("supported".equals(arAvailability) || "unknown".equals(arAvailability)) && !isFinishing())
                         startActivity(new Intent(SolarActivity.this, SolarArActivity.class));
                 });
             }
         }, "SolarAndroid");
-        ArCoreApk.getInstance().checkAvailabilityAsync(this, availability -> {
-            arAvailability = availability.isSupported() ? "supported" : "unavailable";
-        });
         webView.setBackgroundColor(Color.BLACK);
         webView.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
         WebSettings settings = webView.getSettings();
@@ -155,6 +152,10 @@ public final class SolarActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         if (webView != null) webView.onResume();
+        ArCoreApk.getInstance().checkAvailabilityAsync(this, availability -> {
+            arAvailability = availability.isSupported() ? "supported"
+                : availability == ArCoreApk.Availability.UNSUPPORTED_DEVICE_NOT_CAPABLE ? "unavailable" : "unknown";
+        });
     }
 
     @Override protected void onDestroy() {

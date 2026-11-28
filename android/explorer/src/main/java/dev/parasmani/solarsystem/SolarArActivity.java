@@ -33,7 +33,7 @@ public final class SolarArActivity extends Activity {
     SolarArRenderer renderer;
     private Session session;
     private TextView status, facts;
-    private Button settings;
+    private Button settings, retry;
     private SeekBar size;
     private boolean resumed, drawing, requestedInstall, requestedCamera, noticeAccepted;
     private final Button[] choices = new Button[9];
@@ -47,7 +47,7 @@ public final class SolarArActivity extends Activity {
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(0xff08141d);
         surface = new GLSurfaceView(this);
-        surface.setEGLContextClientVersion(2);
+        surface.setEGLContextClientVersion(3);
         surface.setEGLConfigChooser(8, 8, 8, 8, 16, 0);
         surface.setPreserveEGLContextOnPause(true);
         renderer = new SolarArRenderer(this);
@@ -93,6 +93,23 @@ public final class SolarArActivity extends Activity {
         settings.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
             Uri.parse("package:" + getPackageName()))));
         header.addView(settings);
+        retry = button("Retry camera AR");
+        retry.setVisibility(View.GONE);
+        retry.setOnClickListener(v -> {
+            surface.onPause();
+            renderer.session = null;
+            renderer.resetPlacement();
+            if (session != null) {
+                if (drawing) session.pause();
+                session.close();
+                session = null;
+            }
+            drawing = false;
+            requestedInstall = false;
+            retry.setVisibility(View.GONE);
+            startCamera();
+        });
+        header.addView(retry);
         root.addView(header, new FrameLayout.LayoutParams(-1, -2, Gravity.TOP));
 
         LinearLayout panel = column();
@@ -190,6 +207,15 @@ public final class SolarArActivity extends Activity {
 
     void message(String text) { runOnUiThread(() -> { if (!isFinishing()) status.setText(text); }); }
 
+    void serviceError(String text) {
+        runOnUiThread(() -> {
+            if (!isFinishing()) {
+                status.setText(text);
+                retry.setVisibility(View.VISIBLE);
+            }
+        });
+    }
+
     @Override protected void onResume() {
         super.onResume(); resumed = true;
         if (noticeAccepted) startCamera();
@@ -228,7 +254,7 @@ public final class SolarArActivity extends Activity {
             surface.onResume();
             drawing = true;
         } catch (UnavailableException | CameraNotAvailableException | SecurityException | com.google.ar.core.exceptions.FatalException error) {
-            message("AR could not start. Check camera access and Google Play Services for AR, then reopen AR.");
+            serviceError("AR could not start. Check camera access and Google Play Services for AR, then tap Retry.");
             android.util.Log.w("SolarAR", "Could not start camera AR", error);
         }
     }

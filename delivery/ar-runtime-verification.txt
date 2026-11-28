@@ -1,0 +1,145 @@
+SOLAR SYSTEM AR — CAMERA RUNTIME VERIFICATION
+Version: 1.2.0 (build 6)
+Designed by Parasmani Kushwaha
+APK SHA-256: a3ecda954503cc5cce744d51384fbbd2eb0823677a0e0bb8e7cb11c1beef0a53
+APK bytes: 9286726
+
+CORE CAMERA AR: PASSED
+FULL AR SUITE: NOT PASSED CONSISTENTLY
+
+Test environment: Android Emulator 34.2.13, Android 9 / API 28 Google APIs,
+SwiftShader with OpenGL ES 3.0 (GlesDynamicVersion), ARCore 1.53,
+camera ID 0 and the emulator virtual room. No physical phone was tested.
+
+The exact signed build 6 passed native ARCore session creation, live camera
+TRACKING, horizontal-plane hit testing, tracked anchor creation, GL_NO_ERROR
+for anchored rendering and all eight native planet controls. Its repeated
+suite then timed out waiting for animation to advance after virtual tracking
+was lost. Another repeat did not retain a tracked anchor reliably.
+
+Build 5 used the same application/renderer code, differing only in versionCode.
+Its signed SHA-256 was df6b46a26dacf78e4936f38c09f0e85cd1171c7c72d6f23bc0169021b4ed9af3.
+That run passed animation pause/resume, Scale and Reposition in addition to
+the core camera checks. The solar-system and Saturn README images are real
+build 5 captures from that run, visually checked for visible model rendering.
+It failed the final background/foreground tracking recovery assertion.
+
+The corrected task-return test observed foreground camera tracking resume.
+The 3D explorer control exited AR and its bridge opened a fresh AR activity;
+that session reached tracking, but fresh anchored placement timed out at 75s.
+No complete-suite pass, reliable re-entry placement or physical-phone validation is claimed. The emulator
+sometimes lost visual tracking despite native session resume and new camera
+frames. Camera AR requires an ARCore-supported device, useful surface texture
+and lighting. Hardware performance and background tracking remain unverified
+on a physical phone. Headset VR is not included.
+
+SOURCE OUTPUT: EXACT SIGNED BUILD 6
+-----------------------------------
+PASS: Camera AR activity launches
+PASS: Real ARCore session started
+PASS: ARCore camera reaches TRACKING with live camera frames
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-camera.png
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-solar-system.png
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-solar-system.png
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-solar-system.png
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-solar-system.png
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-solar-system.png
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-solar-system.png
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-solar-system.png
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-solar-system.png
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-solar-system.png
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-solar-system.png
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-solar-system.png
+PASS: Horizontal-plane hit test creates a tracked anchor and renders the solar system
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-saturn.png
+PASS: All eight native planet controls select their AR models
+FAIL: java.lang.AssertionError: AR animation did not resume
+
+PASS: Camera AR activity launches
+PASS: Real ARCore session started
+PASS: ARCore camera reaches TRACKING with live camera frames
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-camera.png
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-solar-system.png
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-solar-system.png
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-solar-system.png
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-solar-system.png
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-solar-system.png
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-solar-system.png
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-solar-system.png
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-solar-system.png
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-solar-system.png
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-solar-system.png
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-solar-system.png
+PASS: Horizontal-plane hit test creates a tracked anchor and renders the solar system
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-saturn.png
+PASS: All eight native planet controls select their AR models
+FAIL: java.lang.AssertionError: AR animation did not resume
+
+java.lang.AssertionError: AR animation did not resume
+	at dev.parasmani.solarsystem.SolarSmokeRunner.runArChecks(SolarSmokeRunner.java:164)
+	at dev.parasmani.solarsystem.SolarSmokeRunner.onStart(SolarSmokeRunner.java:39)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2145)
+
+
+SOURCE OUTPUT: BUILD 5, IDENTICAL RENDERER
+------------------------------------------
+PASS: Camera AR activity launches
+PASS: Real ARCore session started
+PASS: ARCore camera reaches TRACKING with live camera frames
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-camera.png
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-solar-system.png
+PASS: Horizontal-plane hit test creates a tracked anchor and renders the solar system
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-saturn.png
+PASS: All eight native planet controls select their AR models
+PASS: AR pause freezes animation and Resume advances it
+PASS: Native Scale slider resizes the AR model
+PASS: Reposition detaches and replaces a real plane anchor
+FAIL: java.lang.AssertionError: AR camera did not produce new tracking frames after resume
+
+PASS: Camera AR activity launches
+PASS: Real ARCore session started
+PASS: ARCore camera reaches TRACKING with live camera frames
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-camera.png
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-solar-system.png
+PASS: Horizontal-plane hit test creates a tracked anchor and renders the solar system
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-ar-saturn.png
+PASS: All eight native planet controls select their AR models
+PASS: AR pause freezes animation and Resume advances it
+PASS: Native Scale slider resizes the AR model
+PASS: Reposition detaches and replaces a real plane anchor
+FAIL: java.lang.AssertionError: AR camera did not produce new tracking frames after resume
+
+java.lang.AssertionError: AR camera did not produce new tracking frames after resume
+	at dev.parasmani.solarsystem.SolarSmokeRunner.runArChecks(SolarSmokeRunner.java:185)
+	at dev.parasmani.solarsystem.SolarSmokeRunner.onStart(SolarSmokeRunner.java:39)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2145)
+
+
+SOURCE OUTPUT: BUILD 6 EXIT / RE-ENTRY CHECK
+--------------------------------------------
+a3ecda954503cc5cce744d51384fbbd2eb0823677a0e0bb8e7cb11c1beef0a53  /data/app/dev.parasmani.solarsystem-gV2_J3IvaNWB4kJoGQpdBA==/base.apk
+INSTRUMENTATION_STATUS: stream=PASS: Android explorer bridge opens the initial camera AR activity
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=PASS: Initial camera AR session reached live tracking
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=OBSERVED: Foreground camera tracking resumed
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=FAIL: java.lang.AssertionError: The horizontal plane did not retain a tracked anchor after Reposition
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+PASS: Android explorer bridge opens the initial camera AR activity
+PASS: Initial camera AR session reached live tracking
+OBSERVED: Foreground camera tracking resumed
+FAIL: java.lang.AssertionError: The horizontal plane did not retain a tracked anchor after Reposition
+
+java.lang.AssertionError: The horizontal plane did not retain a tracked anchor after Reposition
+	at dev.parasmani.solarsystem.SolarSmokeRunner.waitForTrackedPlacement(SolarSmokeRunner.java:284)
+	at dev.parasmani.solarsystem.SolarSmokeRunner.runArReentryChecks(SolarSmokeRunner.java:238)
+	at dev.parasmani.solarsystem.SolarSmokeRunner.onStart(SolarSmokeRunner.java:41)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2145)
+
+INSTRUMENTATION_CODE: 0

@@ -27,9 +27,9 @@ export const Header = memo(() => {
           <span className="app-header__designer">Designed by Parasmani Kushwaha</span>
         </div>
       </div>
-      {bridge ? <button className="app-header__ar" disabled={arStatus !== 'supported'}
+      {bridge ? <button className="app-header__ar" disabled={arStatus === 'checking' || arStatus === 'unavailable'}
         onClick={() => bridge.openAr()}>
-        {arStatus === 'supported' ? 'Place in AR' : arStatus === 'checking' ? 'Checking AR…' : 'AR unavailable'}
+        {arStatus === 'supported' ? 'Place in AR' : arStatus === 'unknown' ? 'Try camera AR' : arStatus === 'checking' ? 'Checking AR…' : 'AR unavailable'}
       </button> : <span className="app-header__tagline">Interactive 3D Simulation</span>}
     </div>
   </header>

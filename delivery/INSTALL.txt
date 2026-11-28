@@ -1,30 +1,39 @@
-SOLAR SYSTEM AR - WORKSHOP EDITION
-Version 1.1.1 (build 5)
+SOLAR SYSTEM AR — WORKSHOP EDITION
+Version: 1.2.0 (build 6)
 Designed by Parasmani Kushwaha
 
-Install Solar-System-AR.apk on Android 7.0 or newer with OpenGL ES 3.0.
-The Android 3D explorer uses Android System WebView.
+Install Solar-System-AR.apk on an Android phone (Android 7.0+, OpenGL ES 3.0).
+Keep Android System WebView current.
 
 CAMERA AR
-Use an ARCore-supported phone with Google Play Services for AR:
-https://developers.google.com/ar/devices
+An ARCore-supported Android phone and Google Play Services for AR are required.
+Choose Place in AR on an ARCore-supported phone. Read the privacy notice,
+allow camera access, and install/update Google Play Services for AR if prompted.
+Move the phone slowly over a well-lit, textured table or floor.
+When a target ring appears, tap the surface to place the solar system.
+Walk around the model. Choose a planet for an individual view.
+Pinch or use Scale to resize; Pause stops motion; Reposition lets you place again.
+If a camera/service error offers Retry camera AR, tap it for a fresh session.
+If tracking pauses, slowly rescan a well-lit, textured surface.
+Use 3D explorer or Android Back to leave AR.
+Camera AR uses portrait orientation and requires supported hardware.
+AR services may need Internet access for installation or updates.
+This app does not record or save camera images. Headset VR is not included.
 
-Open Solar System AR. Tap Place in AR, read the privacy notice, and
-allow camera access. Install or update Google Play Services for AR if
-Android prompts you. Move the camera over a textured table or floor
-until the target ring appears, then tap to place the solar system.
+3D EXPLORER
+The 3D scene and textures work offline without AR services or camera permission.
+Not every Android model supports camera AR; the 3D explorer is available on other compatible devices.
+Drag to orbit, pinch to zoom, and choose any of the eight planets.
+Use the bottom controls to pause/resume and change speed.
+Android Back closes overlays and returns to the overview before exiting.
+Rotate the phone for the landscape presentation layout.
 
-Walk around the model. Use the planet selector, Scale, Pause and
-Reposition to explore. Use 3D explorer or Android Back to leave AR.
+WEBOTS
+Open webots/worlds/SolarSystem.wbt in the source ZIP using Webots R2025a.
 
-WORKSHOP CHECK
-Test surface detection and placement, movement around the anchor,
-planet selection, and returning to AR after leaving the app. See
-VERIFICATION.txt for the checks completed on the release build.
-
-OFFLINE 3D AND WEBOTS
-The 3D explorer includes its textures. Open webots/worlds/SolarSystem.wbt
-in Webots R2025a for the desktop simulation.
-
-The APK is development-signed for workshop installation.
 Project: https://github.com/parasmani-dev/Advancced-XR-Workshop
+Licenses are retained in the source and APK's bundled notices.
+The APK is development-signed for workshop installation, not Play Store publishing.
+Test camera tracking and performance on your supported phone before presenting.
+Emulator tests passed initial tracking and placement, but background/re-entry
+tracking was intermittent. No physical-phone pass is claimed; see VERIFICATION.txt.
