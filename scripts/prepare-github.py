@@ -10,7 +10,7 @@ excluded = {
     '.agents', '.github', '.vscode', 'docs', 'plan', 'LEARNINGS.md', 'CHANGELOG.md', 'skills-lock.json',
 }
 files = [root / 'README.md', root / '.gitignore']
-for name in ('Assets', 'android', 'solar-system', 'webots', 'scripts', 'delivery'):
+for name in ('Assets', 'android', 'solar-system', 'webots', 'scripts', 'delivery', 'media'):
     stack = [root / name]
     while stack:
         current = stack.pop()
