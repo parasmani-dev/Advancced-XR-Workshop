@@ -44,6 +44,15 @@ Download from **Releases → Assets**, transfer the APK to your phone, open it, 
 
 ## Use camera AR
 
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="media/camera-ar-solar-system.png" width="320" alt="The actual Android APK placing the Sun and eight planets in the emulator's virtual room"><br><strong>Solar system in camera AR</strong></td>
+    <td align="center" width="50%"><img src="media/camera-ar-saturn.png" width="320" alt="The actual Android APK rendering Saturn with rings over the emulator camera feed"><br><strong>Saturn in camera AR</strong></td>
+  </tr>
+</table>
+
+*Actual APK captures using the Android Emulator's virtual camera. The background is the simulated test room.*
+
 1. Open the app and choose **Place in AR**.
 2. Read the AR privacy notice and allow camera access. Install or update **Google Play Services for AR** if prompted.
 3. Slowly scan a well-lit, textured table or floor until the target ring appears.
