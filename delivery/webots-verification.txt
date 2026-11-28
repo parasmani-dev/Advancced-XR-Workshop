@@ -1,0 +1,4 @@
+WARNING: PointLight : A quadratic 'attenuation' should be preferred to have a realistic simulation of light. Only the third component of the 'attenuation' field should be greater than 0.
+INFO: solar_system: Starting controller: python.exe -u solar_system.py --smoke-test
+INFO: solar_system: Terminating.
+SOLAR_WEBOTS_SMOKE_PASS: Sun, 8 planets, textures, orbit updates, camera and selection

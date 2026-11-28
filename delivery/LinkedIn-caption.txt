@@ -1,0 +1,11 @@
+Solar System 3D — Designed by Parasmani Kushwaha
+
+My advanced XR workshop edition combines an offline Android APK with a companion solar system simulation in Webots.
+
+Explore eight textured planets and their moons, move between worlds with animated camera transitions, read planet facts, and control the simulation speed. The Android app includes touch navigation, phone layouts and Android Back support.
+
+Project and APK: https://github.com/parasmani-dev/Advancced-XR-Workshop
+
+Third-party software and artwork acknowledgements are included with the project.
+
+#AndroidDevelopment #Webots #ThreeJS #XRWorkshop #SolarSystem

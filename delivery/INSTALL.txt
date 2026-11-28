@@ -1,0 +1,24 @@
+SOLAR SYSTEM 3D — WORKSHOP EDITION
+
+Install Solar-System-3D.apk on an Android phone (Android 7.0+).
+Use a current Android System WebView and a phone supporting OpenGL ES 3.0.
+Transfer the APK to your phone, open it, and follow Android's installation prompt.
+
+The APK runs offline. It bundles the scene, controls, libraries, and imagery.
+Drag to orbit; pinch to zoom. Use the planet menu to choose a planet.
+Pause/resume and change speed with the bottom controls.
+Android Back closes overlays and returns to the overview before exiting.
+Rotate the phone for the landscape presentation layout.
+
+This is the selected interactive 3D explorer, not a live-camera AR application.
+The companion Webots world is included in the source ZIP under webots/worlds/SolarSystem.wbt.
+Webots itself does not export APKs; the APK uses the existing Android SDK.
+
+Designed by Parasmani Kushwaha.
+Project: https://github.com/parasmani-dev/Advancced-XR-Workshop
+Required third-party software and imagery notices are retained in the source licenses and in-app acknowledgements.
+
+The APK is development-signed for workshop installation. No Play Store release is configured.
+Tested in an Android 14 emulator. Physical-phone verification is still required.
+
+Emulator rotation check: Android System UI intermittently stalled. Verify orientation changes and performance on your phone before presenting.

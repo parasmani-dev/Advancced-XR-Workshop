@@ -1,0 +1,26 @@
+plugins {
+    id 'com.android.application' version '9.2.1'
+}
+
+android {
+    namespace 'dev.parasmani.solarsystem'
+    compileSdk { version = release(36) { minorApiLevel = 1 } }
+
+    defaultConfig {
+        applicationId 'dev.parasmani.solarsystem'
+        minSdk 24
+        targetSdk 34
+        versionCode 2
+        versionName '1.0.1'
+        testInstrumentationRunner 'dev.parasmani.solarsystem.SolarSmokeRunner'
+    }
+    // The web renderer, libraries and all imagery are bundled into the APK.
+    sourceSets.main.assets.srcDirs = ['../../solar-system/dist']
+    buildTypes {
+        release {
+            // Installable workshop distribution; no Play Store account needed.
+            signingConfig signingConfigs.debug
+            minifyEnabled false
+        }
+    }
+}

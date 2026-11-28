@@ -1,0 +1,45 @@
+.workshop-about {
+  position: fixed; top: 64px; right: 20px; z-index: 110;
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.18); background: rgba(10,14,26,.88);
+  color: #d5dcec; font: 600 18px Georgia, serif; cursor: pointer;
+}
+.workshop-dialog {
+  margin: auto; padding: 28px; width: min(540px, calc(100% - 32px));
+  max-height: calc(100% - 48px); overflow-y: auto; color: #e0e5ef;
+  background: #0c1324; border: 1px solid #2a3652; border-radius: 20px;
+  font: 400 16px/1.6 system-ui, sans-serif;
+}
+.workshop-dialog::backdrop { background: rgba(0,0,0,.72); }
+.workshop-dialog h2 { margin: 4px 36px 18px 0; color: #fff; font-size: 26px; }
+.workshop-dialog h3 { margin: 22px 0 8px; color: #fdb813; font-size: 16px; }
+.workshop-dialog p { margin: 12px 0; }
+.workshop-dialog a { color: #8fc5ff; overflow-wrap: anywhere; }
+.workshop-dialog .workshop-eyebrow { color: #fdb813; letter-spacing: .12em; font-size: 12px; }
+.workshop-close { float: right; width: 36px; height: 36px; border: 0; border-radius: 50%; color: white; background: #202c43; font-size: 24px; }
+.workshop-done { display: block; width: 100%; margin-top: 24px; padding: 13px; border: 0; border-radius: 12px; background: #fdb813; color: #101522; font-weight: 700; font-size: 16px; }
+.workshop-licenses { margin-top: 24px; padding-top: 16px; border-top: 1px solid #2a3652; }
+.workshop-licenses summary { color: #b9c8df; cursor: pointer; font-size: 14px; }
+html { overscroll-behavior: none; }
+canvas { touch-action: none; }
+.scene-viewport { position: absolute; inset: 0; }
+@media (max-width: 768px) and (orientation: portrait) {
+  .scene-viewport--details { bottom: 55vh; }
+  .scene-viewport--details ~ .time-control { bottom: calc(55vh + 12px); }
+  .scene-viewport--details ~ .fab { bottom: calc(55vh + 12px); }
+  .scene-viewport--details ~ .planet-nav { bottom: calc(55vh + 72px); }
+}
+/* Short phone landscapes need room for navigation, facts and the time bar. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .app-header__tagline { display: none; }
+  .scene-viewport ~ .planet-info-panel { width: 42%; max-width: none; height: 100%; top: 0; bottom: 0; }
+  .planet-info-panel .planet-info-header { padding: 16px; }
+  .planet-info-panel .planet-info-content { padding: 16px; }
+  .planet-info-panel .planet-name { font-size: 24px; }
+  .scene-viewport ~ .planet-nav { top: 84px; bottom: 16px; left: 16px; transform: none; animation: none; overflow-y: auto; max-height: none; }
+  .planet-nav .planet-nav__list { display: flex; }
+  .scene-viewport ~ .time-control { left: calc(29% + 56px); bottom: 12px; padding: 8px 12px; gap: 8px; }
+  .time-control .time-control__label { display: none; }
+  .time-control .time-control__slider { width: 80px; }
+  .fab { display: none; }
+}

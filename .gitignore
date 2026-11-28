@@ -1,0 +1,17 @@
+**/.gradle/
+**/build/
+**/.idea/
+**/local.properties
+**/.wbproj
+**/.*.wbproj
+**/__pycache__/
+*.log
+*.docx
+*.keystore
+**/node_modules/
+solar-system/dist/
+**/.solar-smoke.wbt
+**/*.tsbuildinfo
+android/emulator-*.log
+delivery/*.zip
+/publish/

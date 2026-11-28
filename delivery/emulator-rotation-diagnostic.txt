@@ -1,0 +1,16 @@
+PASS: WebGL 2 context
+PASS: No rendering error
+PASS: APK has no Internet permission
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-overview-portrait.png
+FAIL: java.lang.AssertionError: An OS overlay obscures the app: android
+
+PASS: WebGL 2 context
+PASS: No rendering error
+PASS: APK has no Internet permission
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-overview-portrait.png
+FAIL: java.lang.AssertionError: An OS overlay obscures the app: android
+
+java.lang.AssertionError: An OS overlay obscures the app: android
+	at dev.parasmani.solarsystem.SolarSmokeRunner.screenshot(SolarSmokeRunner.java:139)
+	at dev.parasmani.solarsystem.SolarSmokeRunner.onStart(SolarSmokeRunner.java:99)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2402)

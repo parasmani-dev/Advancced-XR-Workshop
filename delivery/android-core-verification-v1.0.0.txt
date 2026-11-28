@@ -1,0 +1,49 @@
+PASS: WebGL 2 context
+PASS: No rendering error
+PASS: APK has no Internet permission
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-overview-portrait.png
+PASS: Mercury selected
+PASS: Venus selected
+PASS: Earth selected
+PASS: Mars selected
+PASS: Jupiter selected
+PASS: Saturn selected
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-saturn-portrait.png
+PASS: Portrait model stays above facts
+PASS: Uranus selected
+PASS: Neptune selected
+PASS: Pause simulation
+PASS: Resume simulation
+PASS: Speed control
+PASS: Speed adjustment reaches 10x
+PASS: Author attribution
+PASS: Back closes credits
+PASS: Back returns to overview
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-earth-landscape.png
+PASS: Landscape rendering
+
+PASS: WebGL 2 context
+PASS: No rendering error
+PASS: APK has no Internet permission
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-overview-portrait.png
+PASS: Mercury selected
+PASS: Venus selected
+PASS: Earth selected
+PASS: Mars selected
+PASS: Jupiter selected
+PASS: Saturn selected
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-saturn-portrait.png
+PASS: Portrait model stays above facts
+PASS: Uranus selected
+PASS: Neptune selected
+PASS: Pause simulation
+PASS: Resume simulation
+PASS: Speed control
+PASS: Speed adjustment reaches 10x
+PASS: Author attribution
+PASS: Back closes credits
+PASS: Back returns to overview
+CAPTURE: /storage/emulated/0/Android/data/dev.parasmani.solarsystem/files/android-earth-landscape.png
+PASS: Landscape rendering
+
+ALL CHECKS PASSED
