@@ -28,7 +28,7 @@ function App() {
   const { selectedPlanet, selectPlanet, deselectPlanet } = usePlanetSelection();
   const [overviewTrigger, setOverviewTrigger] = useState(0);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [creditsOpen, setCreditsOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
   // Tracks whether the info panel is visible — decoupled from selection so
   // mobile users can hide the panel without losing the selected planet/camera.
   const [panelVisible, setPanelVisible] = useState(false);
@@ -71,13 +71,13 @@ function App() {
   // Android Back closes the current overlay, returns to overview, then exits.
   useEffect(() => {
     window.solarGoBack = () => {
-      if (creditsOpen) { setCreditsOpen(false); return true; }
+      if (aboutOpen) { setAboutOpen(false); return true; }
       if (drawerOpen) { setDrawerOpen(false); return true; }
       if (selectedPlanet) { handleOverview(); return true; }
       return false;
     };
     return () => { delete window.solarGoBack; };
-  }, [creditsOpen, drawerOpen, selectedPlanet, handleOverview]);
+  }, [aboutOpen, drawerOpen, selectedPlanet, handleOverview]);
 
   return (
     <>
@@ -144,7 +144,7 @@ function App() {
         planets={planetsToRender}
         selectedPlanet={selectedPlanet}
       />
-      <WorkshopInfo isOpen={creditsOpen} onOpen={() => setCreditsOpen(true)} onClose={() => setCreditsOpen(false)} />
+      <WorkshopInfo isOpen={aboutOpen} onOpen={() => setAboutOpen(true)} onClose={() => setAboutOpen(false)} />
     </>
   );
 }

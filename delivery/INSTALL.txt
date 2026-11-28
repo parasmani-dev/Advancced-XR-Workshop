@@ -1,4 +1,5 @@
 SOLAR SYSTEM 3D — WORKSHOP EDITION
+Version: 1.0.2 (build 3)
 
 Install Solar-System-3D.apk on an Android phone (Android 7.0+).
 Use a current Android System WebView and a phone supporting OpenGL ES 3.0.
@@ -16,7 +17,7 @@ Webots itself does not export APKs; the APK uses the existing Android SDK.
 
 Designed by Parasmani Kushwaha.
 Project: https://github.com/parasmani-dev/Advancced-XR-Workshop
-Required third-party software and imagery notices are retained in the source licenses and in-app acknowledgements.
+Required third-party software and imagery notices are retained in the source licenses and the APK's bundled license files.
 
 The APK is development-signed for workshop installation. No Play Store release is configured.
 Tested in an Android 14 emulator. Physical-phone verification is still required.

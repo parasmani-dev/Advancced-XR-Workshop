@@ -18,8 +18,6 @@
 .workshop-dialog .workshop-eyebrow { color: #fdb813; letter-spacing: .12em; font-size: 12px; }
 .workshop-close { float: right; width: 36px; height: 36px; border: 0; border-radius: 50%; color: white; background: #202c43; font-size: 24px; }
 .workshop-done { display: block; width: 100%; margin-top: 24px; padding: 13px; border: 0; border-radius: 12px; background: #fdb813; color: #101522; font-weight: 700; font-size: 16px; }
-.workshop-licenses { margin-top: 24px; padding-top: 16px; border-top: 1px solid #2a3652; }
-.workshop-licenses summary { color: #b9c8df; cursor: pointer; font-size: 14px; }
 html { overscroll-behavior: none; }
 canvas { touch-action: none; }
 .scene-viewport { position: absolute; inset: 0; }

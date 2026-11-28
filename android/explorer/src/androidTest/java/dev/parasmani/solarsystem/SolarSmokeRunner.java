@@ -79,12 +79,12 @@ public final class SolarSmokeRunner extends Instrumentation {
             note("PASS: Speed adjustment reaches 10x");
             eval("(()=>{const s=document.querySelector('[aria-label=\"Simulation speed\"]'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(s,'3'); s.dispatchEvent(new Event('input',{bubbles:true})); return true;})()");
             await("document.querySelector('.time-control__value').textContent.trim()==='1×'", 5000);
-            eval("document.querySelector('[aria-label=\"About and credits\"]').click(); true");
+            eval("document.querySelector('[aria-label=\"About Solar System 3D\"]').click(); true");
             await("!!document.querySelector('dialog[open]')", 5000);
-            check("Author attribution", "document.querySelector('dialog').textContent.includes('Sanghel González') && document.querySelector('dialog').textContent.includes('Parasmani Kushwaha')");
+            check("Designer credit", "document.querySelector('dialog').textContent.includes('Designed by Parasmani Kushwaha')");
             runOnMainSync(() -> activity.onBackPressed());
             await("!document.querySelector('dialog[open]')", 5000);
-            check("Back closes credits", "!document.querySelector('dialog[open]')");
+            check("Back closes information", "!document.querySelector('dialog[open]')");
             runOnMainSync(() -> activity.onBackPressed());
             await("document.querySelector('[aria-live=polite]').textContent.includes('Overview')", 5000);
             check("Back returns to overview", "document.querySelector('[aria-live=polite]').textContent.includes('Overview')");

@@ -15,9 +15,9 @@ Install `delivery/Solar-System-3D.apk` on an Android phone running Android 7.0 o
 - Select a planet for a smooth camera flight, its facts and its moons.
 - Hide the information card to explore the full screen.
 - Use the bottom controls to pause/resume and change animation speed.
-- Android Back closes credits/menu, returns from a planet to the overview, then exits.
+- Android Back closes About/menu, returns from a planet to the overview, then exits.
 - Rotate the phone for the landscape layout.
-- Open the information button for credits and bundled licenses.
+- Open the information button for project details.
 
 This package is an educational 3D explorer. It does **not** overlay planets on the phone's camera. The earlier AR prototype remains separately under `android/app`.
 
@@ -41,10 +41,10 @@ The existing Gradle wrapper builds the `explorer` module. The release APK is sig
 
 ## Licenses and scope
 
-This workshop edition adapts open-source visualization code under the [MIT license](solar-system/LICENSE). Upstream source revision: `3a0ff792dd7d874a67315467251eaae1fbde3693`. The original copyright notice is preserved in that license and in the bundled third-party notices. Workshop branding, Android packaging, offline resource serving, Back/lifecycle handling, phone layouts, the license viewer, educational labels and the companion Webots world are part of this edition.
+This workshop edition adapts open-source visualization code under the [MIT license](solar-system/LICENSE). Upstream source revision: `3a0ff792dd7d874a67315467251eaae1fbde3693`. The original copyright notice is preserved in that license and in the bundled third-party notices. Workshop branding, Android packaging, offline resource serving, Back/lifecycle handling, phone layouts, bundled license notices, educational labels and the companion Webots world are part of this edition.
 
 Planet and Moon maps: Solar System Scope / INOVE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Other satellite maps: NASA / USGS, as documented upstream. Full licenses are bundled in the APK and in `solar-system/public/THIRD_PARTY_NOTICES.txt`.
 
 Sizes, distances and animation speeds are illustrative. Motion is not a real-time astronomical ephemeris. Mercury's diameter is corrected to approximately 4,880 km using [NASA's Mercury facts](https://science.nasa.gov/mercury/facts/). Moon counts in the information panel describe the model's catalog, rather than a changing census of known moons.
 
-Required software and imagery acknowledgements are available under **About → Open-source licenses and acknowledgements** in the app.
+Required software and imagery notices are preserved in the source license files and in the APK's bundled `LICENSE.txt` and `THIRD_PARTY_NOTICES.txt` assets.

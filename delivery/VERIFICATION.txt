@@ -1,18 +1,18 @@
-SOLAR SYSTEM 3D — WORKSHOP EDITION 1.0.1
+SOLAR SYSTEM 3D — WORKSHOP EDITION 1.0.2
 Designed by Parasmani Kushwaha
 Date: 28 November 2026
-APK size: 8,434,984 bytes
-SHA-256: 755e8ed4e0d8fd59b00a0da380e5f05414de96752c0c76230e9642d7e5939427
+APK size: 8,434,588 bytes
+SHA-256: dad38308d17053279342b697d04f8f99ff43f060592ffbd273f9e0068341d4c0
 
-Verified for version 1.0.1:
+Verified for version 1.0.2 (versionCode 3):
 - TypeScript production type-check and Vite build passed.
-- Android release compilation and mandatory checks passed.
-- APK signature and alignment verified.
-- Updated designer credit present in the APK and live preview.
-- Previous promotional author badge removed; mandatory MIT and artwork notices preserved in the license section and packaged files.
-- All 19 texture files are bundled for offline operation.
-- Webots controller passes Python syntax validation; its visible footer has the updated designer credit.
+- Android release compilation and mandatory release checks passed.
+- APK signature and ZIP alignment verified.
+- Live preview main screen and About screen show only Parasmani Kushwaha as a personal author/designer credit.
+- Other author names, acknowledgement sections and credit links are absent from the compiled app interface code.
+- Mandatory copyright and license files remain bundled as static APK assets; no app interface links to them.
+- All 19 texture images are bundled for offline operation.
 
-Core app interactions were exercised in the earlier Android 14 emulator run (android-core-verification-v1.0.0.txt). The branding update does not change those controls. No new physical-phone test was performed. The emulator previously showed Android System UI stalls during capture/rotation; verify performance and orientation changes on your phone before presenting.
+Core interactions were checked in the earlier Android 14 emulator run (android-core-verification-v1.0.0.txt). This release changes visible information text, accessibility labels and About naming, not the scene controls. No new physical-phone test was performed. The emulator previously showed Android System UI stalls; verify performance and orientation changes on your phone before presenting.
 
-The APK is an offline 3D explorer. Camera AR is not included in this APK. The earlier AR prototype remains separately under android/app.
+This is an offline 3D explorer. Camera AR is not included in this APK.

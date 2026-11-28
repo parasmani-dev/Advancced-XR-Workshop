@@ -13,7 +13,7 @@ const notices = [
   fs.readFileSync(path.join(project, 'LICENSE'), 'utf8'),
   fs.readFileSync(path.join(project, 'public/textures/README.md'), 'utf8'),
   'Nebula images: distributed with the upstream project, depicting NASA/ESA/CSA astronomical imagery. Retained unchanged.',
-  'Changes: workshop branding, offline Android container, mobile panel framing, Back navigation, local license viewer, removal of web analytics, corrected Mercury diameter, and educational motion labels.',
+  'Changes: workshop branding, offline Android container, mobile panel framing, Back navigation, bundled license files, removal of web analytics, corrected Mercury diameter, and educational motion labels.',
   'Scale and speeds are illustrative. This is a 3D educational explorer, not an ephemeris or an AR camera application.',
   'Mercury diameter reference: https://science.nasa.gov/mercury/facts/',
   'DEPENDENCY LICENSES',

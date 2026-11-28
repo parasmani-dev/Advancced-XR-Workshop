@@ -25,4 +25,4 @@ To build the Android package, follow the [project instructions](../README.md).
 
 ## Licenses
 
-This workshop edition incorporates third-party open-source code and imagery. The original MIT copyright notice is retained in [LICENSE](LICENSE). Complete software and artwork acknowledgements are in [THIRD_PARTY_NOTICES.txt](public/THIRD_PARTY_NOTICES.txt) and the app's expandable license section.
+This workshop edition incorporates third-party open-source code and imagery. The original MIT copyright notice is retained in [LICENSE](LICENSE). Complete software and artwork acknowledgements are in [THIRD_PARTY_NOTICES.txt](public/THIRD_PARTY_NOTICES.txt) and the APK's bundled license files.
