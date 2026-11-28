@@ -5,10 +5,10 @@ import zipfile
 
 root = Path(__file__).resolve().parent.parent
 delivery = root / 'delivery'
-apk = delivery / 'Solar-System-3D.apk'
+apk = delivery / 'Solar-System-AR.apk'
 assert apk.is_file(), 'Build the APK first'
 digest = hashlib.sha256(apk.read_bytes()).hexdigest()
-(delivery / 'SHA256.txt').write_text(f'{digest}  Solar-System-3D.apk\n', encoding='utf8')
+(delivery / 'SHA256.txt').write_text(f'{digest}  Solar-System-AR.apk\n', encoding='utf8')
 
 excluded = {'node_modules', '.git', '.gradle', 'build', 'dist', '__pycache__', '.idea', '.agents', '.github', '.vscode', 'docs', 'plan', 'LEARNINGS.md', 'CHANGELOG.md', 'skills-lock.json'}
 files = [root / 'README.md', root / '.gitignore']
@@ -34,6 +34,6 @@ with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as zip
         zipped.write(item, 'Solar-System-Workshop/' + item.relative_to(root).as_posix())
 with zipfile.ZipFile(archive) as zipped:
     assert zipped.testzip() is None
-    assert hashlib.sha256(zipped.read('Solar-System-Workshop/delivery/Solar-System-3D.apk')).hexdigest() == digest
+    assert hashlib.sha256(zipped.read('Solar-System-Workshop/delivery/Solar-System-AR.apk')).hexdigest() == digest
 print(f'Created {archive.name} ({archive.stat().st_size / 1048576:.1f} MB) with {len(files)} files.')
 print(f'APK SHA-256: {digest}')

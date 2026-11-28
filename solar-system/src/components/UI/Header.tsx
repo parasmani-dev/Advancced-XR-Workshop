@@ -1,11 +1,23 @@
-import { memo } from 'react';
+import { memo, useEffect, useState } from 'react';
 import './Header.css';
 
 /**
  * Header Component
  * Fixed top bar with application title and minimal branding.
  */
-export const Header = memo(() => (
+export const Header = memo(() => {
+  const bridge = (window as Window & {
+    SolarAndroid?: { availability(): string; openAr(): void };
+  }).SolarAndroid;
+  const [arStatus, setArStatus] = useState(bridge ? 'checking' : 'browser');
+  useEffect(() => {
+    if (!bridge) return;
+    const check = () => setArStatus(bridge.availability());
+    check();
+    const timer = window.setInterval(check, 1000);
+    return () => window.clearInterval(timer);
+  }, [bridge]);
+  return (
   <header className="app-header" role="banner">
     <div className="app-header__inner">
       <div className="app-header__brand">
@@ -15,7 +27,11 @@ export const Header = memo(() => (
           <span className="app-header__designer">Designed by Parasmani Kushwaha</span>
         </div>
       </div>
-      <span className="app-header__tagline">Interactive 3D Simulation</span>
+      {bridge ? <button className="app-header__ar" disabled={arStatus !== 'supported'}
+        onClick={() => bridge.openAr()}>
+        {arStatus === 'supported' ? 'Place in AR' : arStatus === 'checking' ? 'Checking AR…' : 'AR unavailable'}
+      </button> : <span className="app-header__tagline">Interactive 3D Simulation</span>}
     </div>
   </header>
-));
+  );
+});

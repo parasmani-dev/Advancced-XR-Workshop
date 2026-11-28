@@ -1,11 +1,11 @@
-Solar System 3D — Designed by Parasmani Kushwaha
+Solar System AR — Designed by Parasmani Kushwaha
 
-My advanced XR workshop edition combines an offline Android APK with a companion solar system simulation in Webots.
+My AR/VR workshop project explores the solar system through an Android camera AR preview and an interactive 3D explorer, with a companion Webots simulation.
 
-Explore eight textured planets and their moons, move between worlds with animated camera transitions, read planet facts, and control the simulation speed. The Android app includes touch navigation, phone layouts and Android Back support.
+Place the Sun and eight orbiting planets on a table or floor, walk around the anchored scene, inspect individual planets, and control scale and animation. Camera AR uses ARCore on supported Android phones; the 3D explorer works offline.
 
-Project and APK: https://github.com/parasmani-dev/Advancced-XR-Workshop
+Project and APK: https://github.com/parasmani-dev/Advancced-XR-Workshop/releases/tag/v1.1.0
 
-Third-party software and artwork acknowledgements are included with the project.
+Third-party software and artwork licenses are included with the project.
 
-#AndroidDevelopment #Webots #ThreeJS #XRWorkshop #SolarSystem
+#AugmentedReality #ARCore #AndroidDevelopment #Webots #XRWorkshop #SolarSystem

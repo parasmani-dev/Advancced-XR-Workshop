@@ -1,50 +1,49 @@
-# Solar System 3D — Workshop Edition
+# Solar System AR — Workshop Edition
 
 **Designed by Parasmani Kushwaha**
 
-An interactive solar system workshop project with an offline Android APK and a companion Webots simulation. Explore eight textured planets, their moons and orbital motion using touch controls and animated camera transitions.
+An interactive solar system project for the AR/VR workshop. Place the Sun and eight orbiting planets on a real table or floor using your Android camera, walk around the anchored model, or inspect an individual planet. A touch-controlled 3D explorer and a companion Webots simulation are also included.
 
-**[Download the Android APK](https://github.com/parasmani-dev/Advancced-XR-Workshop/raw/refs/heads/main/delivery/Solar-System-3D.apk)** · [Installation notes](delivery/INSTALL.txt)
+**[Download the AR preview APK](https://github.com/parasmani-dev/Advancced-XR-Workshop/releases/download/v1.1.0/Solar-System-AR.apk)** · [AR preview release](https://github.com/parasmani-dev/Advancced-XR-Workshop/releases/tag/v1.1.0) · [Installation notes](delivery/INSTALL.txt)
 
-## Android APK
+Camera AR is included as a preview. Real-phone tracking and placement still need verification; see [verification notes](delivery/VERIFICATION.txt).
 
-Install `delivery/Solar-System-3D.apk` on an Android phone running Android 7.0 or newer with OpenGL ES 3.0 and a current Android System WebView. The entire renderer and all imagery are bundled. No Internet, camera, account, server, or ARCore service is required by this APK.
+## Camera AR
 
-- Drag to orbit; pinch to zoom.
-- Open the planet menu on a phone to choose any of the eight planets.
-- Select a planet for a smooth camera flight, its facts and its moons.
-- Hide the information card to explore the full screen.
-- Use the bottom controls to pause/resume and change animation speed.
-- Android Back closes About/menu, returns from a planet to the overview, then exits.
-- Rotate the phone for the landscape layout.
-- Open the information button for project details.
+1. Install the APK and open **Place in AR** on a supported phone.
+2. Read the AR privacy notice, allow camera access, and install or update Google Play Services for AR if prompted.
+3. Move the phone slowly over a well-lit, textured table or floor until the target ring appears.
+4. Tap the surface to place the solar system. Walk around it to view it from different angles.
+5. Choose Solar system or a planet, pinch or use Scale to resize, and use Pause or Reposition as needed.
 
-This package is an educational 3D explorer. It does **not** overlay planets on the phone's camera. The earlier AR prototype remains separately under `android/app`.
+Camera AR requires an ARCore-supported Android phone and Google Play Services for AR. AR services may need an Internet connection for installation and updates. Model assets are bundled; this app does not record or save camera images. This is a handheld AR experience; headset VR is not included.
+
+## 3D explorer
+
+The 3D explorer works offline, including on phones without AR support. Drag to orbit, pinch to zoom, select a planet, and use the animation controls to pause or change speed. Android Back closes overlays and returns to the overview. The 3D explorer supports portrait and landscape; camera AR uses portrait.
+
+Install on Android 7.0 or newer, with OpenGL ES 3.0 and a current Android System WebView. AR availability also depends on the phone's ARCore support.
 
 ## Webots
 
-Open `webots/worlds/SolarSystem.wbt` in Webots R2025a and run the simulation. This world shares the Android app's catalog and textures; its native Webots rendering and overlay differ from the Android interface.
+Open `webots/worlds/SolarSystem.wbt` in Webots R2025a and run the simulation.
 
-Controls: click the left-side planet names or press 1–8; 0/B returns to overview; Space pauses/resumes; brackets change speed; +/− zoom; drag over the scene to change the viewing angle. The controller is `webots/controllers/solar_system/solar_system.py`.
+Click a planet name or press 1–8; 0/B returns to overview; Space pauses/resumes; brackets change speed; +/− zoom; drag to change the viewing angle. The controller is `webots/controllers/solar_system/solar_system.py`.
 
-Webots is a desktop simulator and does not directly build APKs. The APK is built separately with the Android SDK already installed on this computer. No Unity installation is used.
+Webots is the companion desktop simulation. The Android APK uses native ARCore rendering for camera AR and a bundled Three.js scene for the 3D explorer.
 
-## Rebuild
+## Build
 
-Prerequisites: Node.js 22.12+ (tested with 25.2.1), JDK 21+, Android SDK platform 36.1, and an Internet connection for the first dependency installation. Run:
+Prerequisites: Node.js 22.12+, JDK 21+, Android SDK platform 36.1, and an Internet connection for the first dependency installation.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\build-apk.ps1
 ```
 
-The existing Gradle wrapper builds the `explorer` module. The release APK is signed with the Android development key for workshop installation; production store signing is not configured. Keep the local development keystore if updating the same install later.
+The Gradle `explorer` module builds `delivery/Solar-System-AR.apk`. The APK uses development signing for workshop installation. Keep the same local signing key for future updates; store publishing is not configured.
 
-## Licenses and scope
+## Licenses and scientific scope
 
-This workshop edition adapts open-source visualization code under the [MIT license](solar-system/LICENSE). Upstream source revision: `3a0ff792dd7d874a67315467251eaae1fbde3693`. The original copyright notice is preserved in that license and in the bundled third-party notices. Workshop branding, Android packaging, offline resource serving, Back/lifecycle handling, phone layouts, bundled license notices, educational labels and the companion Webots world are part of this edition.
+Software and artwork license notices are included in [THIRD_PARTY_NOTICES.txt](solar-system/public/THIRD_PARTY_NOTICES.txt), the [MIT license](solar-system/LICENSE), and the APK's bundled license assets.
 
-Planet and Moon maps: Solar System Scope / INOVE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Other satellite maps: NASA / USGS, as documented upstream. Full licenses are bundled in the APK and in `solar-system/public/THIRD_PARTY_NOTICES.txt`.
-
-Sizes, distances and animation speeds are illustrative. Motion is not a real-time astronomical ephemeris. Mercury's diameter is corrected to approximately 4,880 km using [NASA's Mercury facts](https://science.nasa.gov/mercury/facts/). Moon counts in the information panel describe the model's catalog, rather than a changing census of known moons.
-
-Required software and imagery notices are preserved in the source license files and in the APK's bundled `LICENSE.txt` and `THIRD_PARTY_NOTICES.txt` assets.
+Sizes, distances and animation speeds are illustrative. Motion is not a real-time astronomical ephemeris. Moon counts describe the model's catalog. Mercury's diameter is approximately 4,880 km ([NASA facts](https://science.nasa.gov/mercury/facts/)).

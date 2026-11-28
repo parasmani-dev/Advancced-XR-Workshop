@@ -1,18 +1,35 @@
-SOLAR SYSTEM 3D — WORKSHOP EDITION 1.0.2
+SOLAR SYSTEM AR — WORKSHOP PREVIEW 1.1.0
 Designed by Parasmani Kushwaha
 Date: 28 November 2026
-APK size: 8,434,588 bytes
-SHA-256: dad38308d17053279342b697d04f8f99ff43f060592ffbd273f9e0068341d4c0
+APK size: 8,958,722 bytes
+SHA-256: 0deb445efd849e3d47db8271492cccd7c272961be9c607827c8e5b677d180cce
 
-Verified for version 1.0.2 (versionCode 3):
-- TypeScript production type-check and Vite build passed.
-- Android release compilation and mandatory release checks passed.
-- APK signature and ZIP alignment verified.
-- Live preview main screen and About screen show only Parasmani Kushwaha as a personal author/designer credit.
-- Other author names, acknowledgement sections and credit links are absent from the compiled app interface code.
-- Mandatory copyright and license files remain bundled as static APK assets; no app interface links to them.
-- All 19 texture images are bundled for offline operation.
+PASSED
+- TypeScript type-check and Vite production build.
+- Android release/debug and instrumentation compilation; mandatory release lint checks.
+- APK signature and 4-byte ZIP alignment verification.
+- Release metadata: dev.parasmani.solarsystem, version 1.1.0, versionCode 4.
+- Camera permission, optional ARCore configuration, native AR activity and ARM64/x86_64 AR libraries packaged.
+- AR entry control and own designer credit present in the Android layout.
+- Native AR privacy notice inspected; required legal notices retained as bundled files.
+- Browser preview renders the solar system with only Parasmani Kushwaha as the designer credit.
+- Offline Android WebGL 2 rendering and Mercury through Saturn selection passed in the latest Android 14 run before a System UI stall interrupted further checks.
 
-Core interactions were checked in the earlier Android 14 emulator run (android-core-verification-v1.0.0.txt). This release changes visible information text, accessibility labels and About naming, not the scene controls. No new physical-phone test was performed. The emulator previously showed Android System UI stalls; verify performance and orientation changes on your phone before presenting.
+CAMERA AR IMPLEMENTATION
+Horizontal plane detection, plane hit-testing, world anchors, live camera background,
+Sun/eight planets, individual planet selection, Earth/Moon and Saturn/rings,
+scale, pause/resume, reposition and camera lifecycle handling are included.
 
-This is an offline 3D explorer. Camera AR is not included in this APK.
+TEST LIMITATIONS
+No end-to-end AR tracking or placement pass is claimed. The first Android 14
+emulator image exposed camera ID 10 while ARCore required camera 0. The Android 9
+Google APIs emulator exposed camera 0, but its virtual-camera backend terminated
+with unsupported camera format errors (NV12 / 0x18). The native AR instrumentation
+suite could not complete. Initial test runs were also affected by first-use dialog
+timing; camera/session checks are now isolated from that dialog in the test runner.
+No physical Android phone was connected. Verify camera tracking, plane placement,
+permission denial, background/resume, scale and model selection on a supported
+ARCore phone before a workshop presentation. Headset VR is not included.
+
+Earlier 3D and Webots checks are recorded separately in versioned/dated reports.
+This is a development-signed workshop preview, not a store-ready production release.

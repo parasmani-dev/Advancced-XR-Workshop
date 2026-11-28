@@ -10,9 +10,10 @@ android {
         applicationId 'dev.parasmani.solarsystem'
         minSdk 24
         targetSdk 34
-        versionCode 3
-        versionName '1.0.2'
+        versionCode 4
+        versionName '1.1.0'
         testInstrumentationRunner 'dev.parasmani.solarsystem.SolarSmokeRunner'
+        ndk { abiFilters 'arm64-v8a', 'x86_64' }
     }
     // The web renderer, libraries and all imagery are bundled into the APK.
     sourceSets.main.assets.srcDirs = ['../../solar-system/dist']
@@ -23,4 +24,8 @@ android {
             minifyEnabled false
         }
     }
+}
+
+dependencies {
+    implementation 'com.google.ar:core:1.53.0'
 }

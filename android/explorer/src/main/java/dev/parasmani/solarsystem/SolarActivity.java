@@ -14,6 +14,8 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.JavascriptInterface;
+import com.google.ar.core.ArCoreApk;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.Collections;
@@ -22,6 +24,7 @@ import java.util.Collections;
 public final class SolarActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private WebView webView;
+    private volatile String arAvailability = "checking";
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -33,6 +36,18 @@ public final class SolarActivity extends Activity {
         getWindow().setNavigationBarColor(Color.BLACK);
         getWindow().getDecorView().setSystemUiVisibility(0);
         webView = new WebView(this);
+        webView.addJavascriptInterface(new Object() {
+            @JavascriptInterface public String availability() { return arAvailability; }
+            @JavascriptInterface public void openAr() {
+                runOnUiThread(() -> {
+                    if ("supported".equals(arAvailability) && !isFinishing())
+                        startActivity(new Intent(SolarActivity.this, SolarArActivity.class));
+                });
+            }
+        }, "SolarAndroid");
+        ArCoreApk.getInstance().checkAvailabilityAsync(this, availability -> {
+            arAvailability = availability.isSupported() ? "supported" : "unavailable";
+        });
         webView.setBackgroundColor(Color.BLACK);
         webView.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
         WebSettings settings = webView.getSettings();

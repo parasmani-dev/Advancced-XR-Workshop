@@ -1,4 +1,4 @@
-SOLAR SYSTEM 3D — WORKSHOP EDITION
+SOLAR SYSTEM AR — WORKSHOP EDITION
 
 Workshop edition designed by Parasmani Kushwaha
 
@@ -82,11 +82,15 @@ and are NASA public domain imagery (Voyager, Galileo, and Cassini mission data).
 
 Nebula images: distributed with the upstream project, depicting NASA/ESA/CSA astronomical imagery. Retained unchanged.
 
-Changes: workshop branding, offline Android container, mobile panel framing, Back navigation, bundled license files, removal of web analytics, corrected Mercury diameter, and educational motion labels.
+Changes: workshop branding, offline Android container, mobile panel framing, Back navigation, bundled license files, removal of web analytics, corrected Mercury diameter, educational motion labels, and native ARCore camera placement.
 
-Scale and speeds are illustrative. This is a 3D educational explorer, not an ephemeris or an AR camera application.
+Scale and speeds are illustrative. The Android app includes camera AR and an offline 3D explorer. This is not an ephemeris.
 
 Mercury diameter reference: https://science.nasa.gov/mercury/facts/
+
+Android camera AR: Google ARCore SDK 1.53.0, governed by the ARCore Additional Terms of Service: https://developers.google.com/ar/develop/terms
+
+AR service privacy information: https://policies.google.com/privacy
 
 DEPENDENCY LICENSES
 

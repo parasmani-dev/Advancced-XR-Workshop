@@ -18,7 +18,7 @@ export function WorkshopInfo({ isOpen, onOpen, onClose }: {
       <p>Explore all eight planets, follow their moons, and change the pace of the solar system. Drag to orbit and pinch to zoom.</p>
       <p>Sizes, distances and motion are scaled for this educational visualization. Speed values are animation controls.</p>
       <h3>Designed by Parasmani Kushwaha</h3>
-      <p>An offline Android workshop experience with a companion Webots simulation.</p>
+      <p>An Android workshop experience with camera AR and a companion Webots simulation. On a supported phone, choose Place in AR, scan a table or floor, and tap to place the solar system.</p>
       <a href="https://github.com/parasmani-dev/Advancced-XR-Workshop">Project on GitHub</a>
       <button className="workshop-done" onClick={onClose}>Continue exploring</button>
     </dialog>

@@ -27,7 +27,7 @@ try {
         if ($LASTEXITCODE) { throw 'APK build failed.' }
     } finally { Pop-Location }
     New-Item -ItemType Directory -Path delivery -Force | Out-Null
-    Copy-Item -LiteralPath 'android\explorer\build\outputs\apk\release\explorer-release.apk' -Destination 'delivery\Solar-System-3D.apk' -Force
-    Get-FileHash -LiteralPath 'delivery\Solar-System-3D.apk' -Algorithm SHA256 |
+    Copy-Item -LiteralPath 'android\explorer\build\outputs\apk\release\explorer-release.apk' -Destination 'delivery\Solar-System-AR.apk' -Force
+    Get-FileHash -LiteralPath 'delivery\Solar-System-AR.apk' -Algorithm SHA256 |
         Format-List Algorithm,Hash,Path
 } finally { Pop-Location }

@@ -2,7 +2,7 @@
 
 **Designed by Parasmani Kushwaha**
 
-The interactive scene bundled into the Android APK for [Advancced XR Workshop](https://github.com/parasmani-dev/Advancced-XR-Workshop).
+The offline 3D scene bundled alongside native camera AR in the Android APK for [Advancced XR Workshop](https://github.com/parasmani-dev/Advancced-XR-Workshop).
 
 ## Features
 
