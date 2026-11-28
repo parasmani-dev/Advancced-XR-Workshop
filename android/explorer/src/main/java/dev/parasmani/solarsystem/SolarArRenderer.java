@@ -5,6 +5,7 @@ import android.graphics.BitmapFactory;
 import android.opengl.*;
 import com.google.ar.core.*;
 import com.google.ar.core.exceptions.CameraNotAvailableException;
+import com.google.ar.core.exceptions.NotTrackingException;
 import java.io.*;
 import java.nio.FloatBuffer;
 import java.util.concurrent.atomic.AtomicReference;
@@ -65,7 +66,7 @@ final class SolarArRenderer implements GLSurfaceView.Renderer {
         meshProgram = program(
             "attribute vec3 pos;attribute vec2 uv;uniform mat4 mvp,model;varying vec2 coord;varying vec3 norm,world;void main(){coord=uv;norm=mat3(model)*pos;world=(model*vec4(pos,1.)).xyz;gl_Position=mvp*vec4(pos,1.);}",
             "precision mediump float;uniform sampler2D image;uniform vec3 light;uniform float emission,ring;varying vec2 coord;varying vec3 norm,world;void main(){"
-            + "if(ring>.5){float band=.7+.16*sin(coord.x*115.)+.08*sin(coord.x*38.);float gap=1.-.7*exp(-pow((coord.x-.54)*45.,2.));gl_FragColor=vec4(vec3(.82,.73,.55)*band,.78*gap);return;}"
+            + "if(ring>.5){float band=.7+.16*sin(coord.x*115.)+.08*sin(coord.x*38.);float division=(coord.x-.54)*45.;float gap=1.-.7*exp(-division*division);gl_FragColor=vec4(vec3(.82,.73,.55)*band,.78*gap);return;}"
             + "vec3 c=texture2D(image,coord).rgb;float lit=.27+.8*max(0.,dot(normalize(norm),normalize(light-world)));gl_FragColor=vec4(c*mix(lit,1.15,emission),1.);}");
         lineProgram = program("attribute vec3 pos;uniform mat4 mvp;void main(){gl_Position=mvp*vec4(pos,1.);}",
             "precision mediump float;uniform vec4 color;void main(){gl_FragColor=color;}");
@@ -102,10 +103,13 @@ final class SolarArRenderer implements GLSurfaceView.Renderer {
             camera.getProjectionMatrix(projection,0,.02f,50f);
             camera.getViewMatrix(view,0);
             float[] tap = pendingTap.getAndSet(null);
+            if (anchor != null && anchor.getTrackingState() == TrackingState.STOPPED) {
+                anchor.detach();
+                anchor = null;
+            }
             if (tap != null && anchor == null) {
                 HitResult hit = surfaceHit(frame, tap[0], tap[1]);
                 if (hit != null) anchor = hit.createAnchor();
-                else status("No surface at that point. Move slowly, then tap the target ring.");
             }
             if (anchor == null) {
                 HitResult target = surfaceHit(frame, width * .5f, height * .48f);
@@ -132,6 +136,8 @@ final class SolarArRenderer implements GLSurfaceView.Renderer {
             int planet = selected;
             if (planet < 0) drawSystem();
             else drawPlanet(planet);
+        } catch (NotTrackingException error) {
+            status("Tracking changed · Scan the surface and tap again.");
         } catch (CameraNotAvailableException error) {
             status("Camera unavailable · Return to 3D and reopen AR.");
         } catch (com.google.ar.core.exceptions.SessionPausedException ignored) {

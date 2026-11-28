@@ -1,49 +1,47 @@
-# Solar System AR — Workshop Edition
+# Solar System AR
 
-**Designed by Parasmani Kushwaha**
+Place the Sun and all eight orbiting planets on a real table or floor with your Android camera. Walk around the anchored model, switch to an individual planet, or use the offline 3D explorer to inspect planets and moons.
 
-An interactive solar system project for the AR/VR workshop. Place the Sun and eight orbiting planets on a real table or floor using your Android camera, walk around the anchored model, or inspect an individual planet. A touch-controlled 3D explorer and a companion Webots simulation are also included.
+**Designed by Parasmani Kushwaha** · [Android APK](https://github.com/parasmani-dev/Advancced-XR-Workshop/releases/download/v1.1.1/Solar-System-AR.apk) · [GitHub Releases](https://github.com/parasmani-dev/Advancced-XR-Workshop/releases) · [Installation guide](delivery/INSTALL.txt)
 
-**[Download the AR preview APK](https://github.com/parasmani-dev/Advancced-XR-Workshop/releases/download/v1.1.0/Solar-System-AR.apk)** · [AR preview release](https://github.com/parasmani-dev/Advancced-XR-Workshop/releases/tag/v1.1.0) · [Installation notes](delivery/INSTALL.txt)
+<p align="center">
+  <img src="docs/images/solar-system-showcase.png" width="460" alt="Solar System 3D showcase with all eight orbital paths visible in Webots">
+</p>
 
-Camera AR is included as a preview. Real-phone tracking and placement still need verification; see [verification notes](delivery/VERIFICATION.txt).
+## Run camera AR on Android
 
-## Camera AR
+1. Check that your phone is on the [ARCore supported-device list](https://developers.google.com/ar/devices). The app requires Android 7.0 or later. Install or update [Google Play Services for AR](https://play.google.com/store/apps/details?id=com.google.ar.core) if prompted.
+2. Download **Solar-System-AR.apk** from Releases and open it on your phone. Android may ask you to allow APK installation from the app that opened the file. If you already installed a workshop build, update it using the APK signed by the same key.
+3. Open **Solar System AR**, tap **Place in AR**, accept the privacy notice, and grant camera access.
+4. Point the camera at a well-lit, textured table or floor. Move the phone slowly until the target ring appears, then tap the surface to place the solar system.
+5. Walk around the model. Use the planet selector, **Scale**, **Pause**, or **Reposition** to explore.
 
-1. Install the APK and open **Place in AR** on a supported phone.
-2. Read the AR privacy notice, allow camera access, and install or update Google Play Services for AR if prompted.
-3. Move the phone slowly over a well-lit, textured table or floor until the target ring appears.
-4. Tap the surface to place the solar system. Walk around it to view it from different angles.
-5. Choose Solar system or a planet, pinch or use Scale to resize, and use Pause or Reposition as needed.
+The offline 3D explorer runs on compatible Android phones with OpenGL ES 3.0 and a current Android System WebView. The app bundles its planet textures and does not save camera images. [Verification notes](delivery/VERIFICATION.txt)
 
-Camera AR requires an ARCore-supported Android phone and Google Play Services for AR. AR services may need an Internet connection for installation and updates. Model assets are bundled; this app does not record or save camera images. This is a handheld AR experience; headset VR is not included.
+## From the workshop prototype to the solar system
 
-## 3D explorer
+<p align="center">
+  <img src="docs/images/workshop-prototype-saturn.jpg" width="240" alt="Earlier Planets AR workshop prototype showing Saturn over a real phone camera feed">
+</p>
 
-The 3D explorer works offline, including on phones without AR support. Drag to orbit, pinch to zoom, select a planet, and use the animation controls to pause or change speed. Android Back closes overlays and returns to the overview. The 3D explorer supports portrait and landscape; camera AR uses portrait.
+*Saturn in the original [Planets AR workshop project](https://github.com/parasmani-dev/XR-Workshop). The app in this repository adds surface placement for a model of all eight planets.*
 
-Install on Android 7.0 or newer, with OpenGL ES 3.0 and a current Android System WebView. AR availability also depends on the phone's ARCore support.
+## Desktop simulation
 
-## Webots
+Open [SolarSystem.wbt](webots/worlds/SolarSystem.wbt) in **Webots R2025a** and start the simulation. Click a planet or press **1–8** to focus it. Press **0** or **B** for the overview, **Space** to pause, and **[** or **]** to change speed. Drag to move the view and use **+** or **−** to zoom.
 
-Open `webots/worlds/SolarSystem.wbt` in Webots R2025a and run the simulation.
+## Build or download the workshop pack
 
-Click a planet name or press 1–8; 0/B returns to overview; Space pauses/resumes; brackets change speed; +/− zoom; drag to change the viewing angle. The controller is `webots/controllers/solar_system/solar_system.py`.
+The [Releases page](https://github.com/parasmani-dev/Advancced-XR-Workshop/releases) provides the signed workshop APK, a ZIP with the Android and Webots source plus the APK, the installation guide, and an APK checksum. The APK uses the development signing key for workshop installation.
 
-Webots is the companion desktop simulation. The Android APK uses native ARCore rendering for camera AR and a bundled Three.js scene for the 3D explorer.
-
-## Build
-
-Prerequisites: Node.js 22.12+, JDK 21+, Android SDK platform 36.1, and an Internet connection for the first dependency installation.
+To build from source, install Node.js 22.12+, JDK 21+, and Android SDK 36.1. Run from the repository root.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\build-apk.ps1
 ```
 
-The Gradle `explorer` module builds `delivery/Solar-System-AR.apk`. The APK uses development signing for workshop installation. Keep the same local signing key for future updates; store publishing is not configured.
+The Gradle `explorer` module writes `delivery/Solar-System-AR.apk`.
 
-## Licenses and scientific scope
+## Credits
 
-Software and artwork license notices are included in [THIRD_PARTY_NOTICES.txt](solar-system/public/THIRD_PARTY_NOTICES.txt), the [MIT license](solar-system/LICENSE), and the APK's bundled license assets.
-
-Sizes, distances and animation speeds are illustrative. Motion is not a real-time astronomical ephemeris. Moon counts describe the model's catalog. Mercury's diameter is approximately 4,880 km ([NASA facts](https://science.nasa.gov/mercury/facts/)).
+The workshop edition adapts an open-source visualization and bundles planetary imagery. Software and artwork notices are in [THIRD_PARTY_NOTICES.txt](solar-system/public/THIRD_PARTY_NOTICES.txt), the [MIT license](solar-system/LICENSE), and the APK. Sizes, distances, and animation speeds are illustrative.

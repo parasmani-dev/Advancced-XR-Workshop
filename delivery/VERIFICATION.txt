@@ -1,35 +1,18 @@
-SOLAR SYSTEM AR — WORKSHOP PREVIEW 1.1.0
-Designed by Parasmani Kushwaha
-Date: 28 November 2026
-APK size: 8,958,722 bytes
-SHA-256: 0deb445efd849e3d47db8271492cccd7c272961be9c607827c8e5b677d180cce
+SOLAR SYSTEM AR 1.1.1 (build 5)
 
-PASSED
-- TypeScript type-check and Vite production build.
-- Android release/debug and instrumentation compilation; mandatory release lint checks.
-- APK signature and 4-byte ZIP alignment verification.
-- Release metadata: dev.parasmani.solarsystem, version 1.1.0, versionCode 4.
-- Camera permission, optional ARCore configuration, native AR activity and ARM64/x86_64 AR libraries packaged.
-- AR entry control and own designer credit present in the Android layout.
-- Native AR privacy notice inspected; required legal notices retained as bundled files.
-- Browser preview renders the solar system with only Parasmani Kushwaha as the designer credit.
-- Offline Android WebGL 2 rendering and Mercury through Saturn selection passed in the latest Android 14 run before a System UI stall interrupted further checks.
+Build
+Gradle release APK, release lint checks, and Android instrumentation
+compilation passed. APK Signature Scheme v2 and ZIP alignment passed.
+Package dev.parasmani.solarsystem requires Android 7.0 or newer and
+bundles ARM64 and x86-64 ARCore libraries and the camera permission.
 
-CAMERA AR IMPLEMENTATION
-Horizontal plane detection, plane hit-testing, world anchors, live camera background,
-Sun/eight planets, individual planet selection, Earth/Moon and Saturn/rings,
-scale, pause/resume, reposition and camera lifecycle handling are included.
+Android 14 emulator
+The signed APK installed and launched. The offline scene reached
+WebGL 2 with no rendering error; Mercury, Venus, Earth, Mars, Jupiter
+and Saturn opened. An Android System UI overlay interrupted the remaining
+3D instrumentation checks. The native camera AR activity opened.
+ARCore could not create a tracking session on the virtual camera;
+the native log reported that camera ID 0 was unavailable.
 
-TEST LIMITATIONS
-No end-to-end AR tracking or placement pass is claimed. The first Android 14
-emulator image exposed camera ID 10 while ARCore required camera 0. The Android 9
-Google APIs emulator exposed camera 0, but its virtual-camera backend terminated
-with unsupported camera format errors (NV12 / 0x18). The native AR instrumentation
-suite could not complete. Initial test runs were also affected by first-use dialog
-timing; camera/session checks are now isolated from that dialog in the test runner.
-No physical Android phone was connected. Verify camera tracking, plane placement,
-permission denial, background/resume, scale and model selection on a supported
-ARCore phone before a workshop presentation. Headset VR is not included.
-
-Earlier 3D and Webots checks are recorded separately in versioned/dated reports.
-This is a development-signed workshop preview, not a store-ready production release.
+Live camera tracking and placement await verification with a supported
+physical Android phone. No phone was connected during these checks.

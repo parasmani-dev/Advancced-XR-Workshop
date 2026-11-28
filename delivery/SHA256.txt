@@ -1,1 +1,2 @@
-0deb445efd849e3d47db8271492cccd7c272961be9c607827c8e5b677d180cce  Solar-System-AR.apk
+4e29e8baf24ef1716e65e1b1bfc2aa42b7ca5f0c7244c58599d3a2b9cb8f83ae  Solar-System-AR.apk
+4cdca759ec72202130ac098c82276e18c226ee8fd6d96ed44a64026352972186  Solar-System-Workshop.zip

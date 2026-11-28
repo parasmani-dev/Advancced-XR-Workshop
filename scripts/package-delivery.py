@@ -12,6 +12,7 @@ digest = hashlib.sha256(apk.read_bytes()).hexdigest()
 
 excluded = {'node_modules', '.git', '.gradle', 'build', 'dist', '__pycache__', '.idea', '.agents', '.github', '.vscode', 'docs', 'plan', 'LEARNINGS.md', 'CHANGELOG.md', 'skills-lock.json'}
 files = [root / 'README.md', root / '.gitignore']
+files.extend(item for item in (root / 'docs' / 'images').glob('*') if item.is_file())
 for directory in ('android', 'solar-system', 'webots', 'Assets', 'scripts'):
     # Walk explicitly so the dependency junction is never followed.
     stack = [root / directory]
